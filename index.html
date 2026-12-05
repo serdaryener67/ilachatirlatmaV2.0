@@ -19,6 +19,8 @@
     --amber:#C8934A;
     --danger:#C0574C;
     --danger-bright:#D66C60;
+    --success:#4EA671;
+    --success-bright:#63BF88;
     --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
     --sans: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -52,8 +54,9 @@
 
   .adherence-card{
     margin:0 18px 14px; background:var(--panel); border:1px solid var(--border); border-radius:14px;
-    padding:14px 16px; display:flex; align-items:center; gap:14px;
+    padding:14px 16px; display:flex; align-items:center; gap:14px; cursor:pointer;
   }
+  .adherence-card:active{ background:var(--panel-2); }
   .adherence-ring{
     width:52px; height:52px; border-radius:50%; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
     font-size:13px; font-weight:700; color:var(--accent-bright);
@@ -83,33 +86,36 @@
   /* ---------- today schedule card ---------- */
   .dose-card{
     background:var(--panel); border:1px solid var(--border); border-left-width:4px; border-radius:12px;
-    padding:13px 15px; display:flex; align-items:center; gap:12px; transition:opacity .2s, transform .2s;
+    padding:15px; display:flex; align-items:center; gap:14px; transition:opacity .2s, transform .2s;
   }
-  .dose-card.taken{ opacity:.55; }
-  .dose-time-wrap{ display:flex; flex-direction:column; align-items:flex-start; flex:0 0 auto; width:56px; transform:translateY(-2px); }
-  .dose-time{ font-family:var(--mono); font-size:15px; font-weight:600; line-height:1.15; }
-  .dose-date{ font-size:10px; color:var(--text-dim); margin-top:3px; letter-spacing:.02em; }
+  .dose-card.taken{ opacity:.6; border-left-color:var(--success) !important; }
+  .dose-card.overdue{ border-left-color:var(--amber) !important; }
+  .dose-card.overdue .dose-time{ color:var(--amber); }
+  .dose-time-wrap{ display:flex; flex-direction:column; align-items:flex-start; flex:0 0 auto; }
+  .dose-time{ font-family:var(--mono); font-size:19px; font-weight:700; line-height:1.15; }
   .dose-info{ flex:1; min-width:0; }
-  .dose-name{ font-size:14.5px; font-weight:600; }
-  .dose-dose{ font-size:12px; color:var(--text-dim); margin-top:1px; }
-  .dose-actions{ display:flex; gap:6px; flex:0 0 auto; }
-  .check-btn{
-    width:36px; height:36px; border-radius:10px; border:1px solid var(--border); background:var(--panel-2);
-    color:var(--text-dim); display:flex; align-items:center; justify-content:center;
+  .dose-name{ font-size:15.5px; font-weight:600; }
+  .dose-dose{ font-size:12.5px; color:var(--text-dim); margin-top:1px; }
+  .take-btn{
+    flex:0 0 auto; min-width:84px; height:42px; padding:0 16px; border-radius:11px; border:1px solid var(--accent);
+    background:var(--accent); color:#FFFFFF; font-size:13.5px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:5px;
   }
-  .check-btn.on{ background:var(--accent); border-color:var(--accent); color:#FFFFFF; }
-  .check-btn svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
-  .alarm-btn{
-    width:36px; height:36px; border-radius:10px; border:1px solid var(--border); background:var(--panel-2); color:var(--amber);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .alarm-btn svg{ width:17px; height:17px; fill:currentColor; }
+  .take-btn.on{ background:var(--success); border-color:var(--success); animation:checkPop .25s ease; }
+  .take-btn svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  @keyframes checkPop{ 0%{transform:scale(1);} 45%{transform:scale(1.07);} 100%{transform:scale(1);} }
 
   /* ---------- archive ---------- */
-  .archive-day{ background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--danger); border-radius:12px; padding:13px 15px; }
-  .archive-date{ font-size:13.5px; font-weight:600; }
-  .archive-miss-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-  .archive-miss-chip{ font-size:11.5px; padding:5px 10px; border-radius:999px; background:var(--panel-2); border:1px solid var(--border); color:var(--danger-bright); }
+  .archive-day{ background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--border); border-radius:12px; padding:13px 15px; }
+  .archive-day.has-missed{ border-left-color:var(--danger); }
+  .archive-day.all-taken{ border-left-color:var(--success); }
+  .archive-date{ font-size:13.5px; font-weight:600; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .archive-ratio{ font-size:11px; font-weight:600; color:var(--text-dim); font-family:var(--mono); flex:0 0 auto; }
+  .archive-group-label{ font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; margin-top:10px; }
+  .archive-group-label:first-of-type{ margin-top:9px; }
+  .archive-chip-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .archive-chip{ font-size:11.5px; padding:5px 10px; border-radius:999px; background:var(--panel-2); border:1px solid var(--border); }
+  .archive-chip.taken{ color:var(--success-bright); border-color:transparent; }
+  .archive-chip.missed{ color:var(--danger-bright); border-color:transparent; }
 
   /* ---------- stock (kutu takibi) ---------- */
   .stock-banner{
@@ -136,7 +142,12 @@
   .med-times{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
   .med-time-chip{ font-family:var(--mono); font-size:12px; padding:4px 9px; border-radius:999px; background:var(--panel-2); border:1px solid var(--border); }
   .med-stock-row{ display:flex; align-items:center; gap:8px; margin-top:10px; }
-  .med-actions{ display:flex; gap:10px; margin-top:12px; }
+  .setup-alarms-btn{
+    width:100%; margin-top:12px; padding:10px; border-radius:9px; border:1px dashed var(--accent); background:none;
+    color:var(--accent-bright); font-size:12.5px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:7px;
+  }
+  .setup-alarms-btn svg{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .med-actions{ display:flex; gap:10px; margin-top:10px; }
   .med-actions button{ flex:1; background:var(--panel-2); border:1px solid var(--border); color:var(--text-dim); padding:8px; border-radius:8px; font-size:12.5px; }
   .med-actions button.del{ color:var(--danger-bright); }
 
@@ -174,12 +185,7 @@
 
 <header class="topbar">
   <h1>İlaç Hatırlatıcı</h1>
-  <div style="display:flex; gap:8px;">
-    <button class="icon-btn" id="themeToggle" title="Tema"></button>
-    <button class="icon-btn" id="notifBtn" title="Bildirim izni">
-      <svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5-6.71V4a2 2 0 1 0-4 0v.29A7 7 0 0 0 5 11v5l-1.5 1.5V18h17v-1.5z"/></svg>
-    </button>
-  </div>
+  <button class="icon-btn" id="themeToggle" title="Tema"></button>
 </header>
 
 <div class="stock-banner" id="stockBanner" style="display:none;"></div>
@@ -297,6 +303,7 @@
   applyTheme(getTheme());
 
   /* ---------------- tabs ---------------- */
+  $("adherenceCard").addEventListener("click", ()=>{ activeTab="archive"; renderTabs(); });
   $("tabToday").addEventListener("click", ()=>{ activeTab="today"; renderTabs(); });
   $("tabMeds").addEventListener("click", ()=>{ activeTab="meds"; renderTabs(); });
   $("tabArchive").addEventListener("click", ()=>{ activeTab="archive"; renderTabs(); });
@@ -307,10 +314,12 @@
     $("today").style.display = activeTab==="today" ? "flex" : "none";
     $("meds").style.display = activeTab==="meds" ? "flex" : "none";
     $("archive").style.display = activeTab==="archive" ? "flex" : "none";
+    // Bugün ekranı sade kalsın diye banner/istatistik sadece ilgili sekmede görünür
+    $("stockBanner").style.display = "none";
+    $("adherenceCard").style.display = "none";
     if(activeTab==="today") renderToday();
-    else if(activeTab==="meds") renderMeds();
-    else renderArchive();
-    renderStockBanner();
+    else if(activeTab==="meds"){ renderMeds(); renderStockBanner(); }
+    else { renderArchive(); renderAdherence(); }
   }
 
   /* ---------------- today schedule ---------------- */
@@ -363,47 +372,43 @@
     list.innerHTML = "";
     if(doses.length === 0){
       list.innerHTML = '<div class="empty">Henüz ilaç eklenmedi.<br>Sağ alttaki + ile ilk ilacını ekle.</div>';
-      renderAdherence();
       return;
     }
+    const nowHHMM = (()=>{ const n=new Date(); return String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"); })();
     doses.forEach(d=>{
       const taken = isTaken(d.medId, d.time);
+      const overdue = !taken && d.time < nowHHMM;
       const card = document.createElement("div");
-      card.className = "dose-card" + (taken ? " taken" : "");
-      card.style.borderLeftColor = d.color;
+      card.className = "dose-card" + (taken ? " taken" : "") + (overdue ? " overdue" : "");
+      if(!taken) card.style.borderLeftColor = d.color;
       card.innerHTML = `
         <div class="dose-time-wrap">
           <div class="dose-time">${d.time}</div>
-          <div class="dose-date">${formatDateShort()}</div>
         </div>
         <div class="dose-info">
           <div class="dose-name">${escapeHtml(d.name)}</div>
           ${d.dose ? `<div class="dose-dose">${escapeHtml(d.dose)}</div>` : ""}
         </div>
-        <div class="dose-actions">
-          <button class="alarm-btn" data-alarm title="Telefon alarmına ekle">${alarmIcon()}</button>
-          <button class="check-btn ${taken ? "on" : ""}" data-check title="Aldım">${checkIcon()}</button>
-        </div>
+        <button class="take-btn ${taken ? "on" : ""}" data-check>
+          ${taken ? checkIcon()+" Alındı" : "Aldım"}
+        </button>
       `;
       card.querySelector("[data-check]").addEventListener("click", ()=>{
         const newVal = !isTaken(d.medId, d.time);
         const stockWarning = setTaken(d.medId, d.time, newVal);
         renderToday();
-        renderStockBanner();
         toast(stockWarning || (newVal ? "Alındı olarak işaretlendi ✓" : "İşaret kaldırıldı"));
       });
-      card.querySelector("[data-alarm]").addEventListener("click", ()=> addNativeAlarm(d.name, d.time));
       list.appendChild(card);
     });
-    renderAdherence();
   }
 
   function checkIcon(){ return '<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>'; }
-  function alarmIcon(){ return '<svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5-6.71V4a2 2 0 1 0-4 0v.29A7 7 0 0 0 5 11v5l-1.5 1.5V18h17v-1.5z"/></svg>'; }
+  function alarmIcon(){ return '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2l-2 2M15 2l2 2"/></svg>'; }
   function escapeHtml(s){ return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
   /* ---------------- native alarm (Android intent) ---------------- */
-  function addNativeAlarm(name, time){
+  function addNativeAlarm(name, time, onDone){
     const [h, m] = time.split(":").map(Number);
     const msg = encodeURIComponent(name + " - İlaç alma zamanı");
     const uri = `intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR=${h};i.android.intent.extra.alarm.MINUTES=${m};S.android.intent.extra.alarm.MESSAGE=${msg};end`;
@@ -420,7 +425,10 @@
       document.removeEventListener("visibilitychange", onHide);
       if(!leftPage){
         toast(`Otomatik açılmadı — Saat uygulamasında manuel ekle: ${time}, "${name}"`, 4500);
+      } else {
+        toast(`✓ ${time} eklendi`, 1300);
       }
+      if(onDone) onDone();
     }, 1200);
   }
 
@@ -435,7 +443,7 @@
     ).join("<br>");
   }
 
-  /* ---------------- archive (kaçırılan dozlar) ---------------- */
+  /* ---------------- archive (gün özeti: alınan + kaçırılan) ---------------- */
   function renderArchive(){
     const list = $("archive");
     list.innerHTML = "";
@@ -447,28 +455,37 @@
     for(let i=1; i<=30; i++){
       const d = new Date(); d.setDate(d.getDate()-i);
       const key = todayKey(d);
-      const missed = [];
+      const taken = [], missed = [];
       meds.forEach(m=>{
         if(new Date(m.createdAt) > d) return;
         (m.times||[]).forEach(t=>{
           const wasTaken = !!(logs[key] && logs[key][m.id+"|"+t]);
-          if(!wasTaken) missed.push({ name:m.name, time:t });
+          (wasTaken ? taken : missed).push({ name:m.name, time:t });
         });
       });
-      if(missed.length > 0) days.push({ date:d, missed });
+      if(taken.length > 0 || missed.length > 0) days.push({ date:d, taken, missed });
     }
     if(days.length === 0){
-      list.innerHTML = '<div class="empty">Harika! Son 30 günde kaçırılan doz yok. 🎉</div>';
+      list.innerHTML = '<div class="empty">Son 30 güne ait kayıt yok.</div>';
       return;
     }
     days.forEach(day=>{
+      const total = day.taken.length + day.missed.length;
       const card = document.createElement("div");
-      card.className = "archive-day";
+      card.className = "archive-day " + (day.missed.length === 0 ? "all-taken" : "has-missed");
       card.innerHTML = `
-        <div class="archive-date">${day.date.toLocaleDateString('tr-TR', { day:'numeric', month:'long', year:'numeric', weekday:'long' })}</div>
-        <div class="archive-miss-row">
-          ${day.missed.map(x => `<span class="archive-miss-chip">${escapeHtml(x.name)} · ${x.time}</span>`).join("")}
+        <div class="archive-date">
+          <span>${day.date.toLocaleDateString('tr-TR', { day:'numeric', month:'long', weekday:'long' })}</span>
+          <span class="archive-ratio">${day.taken.length}/${total}</span>
         </div>
+        ${day.taken.length ? `
+          <div class="archive-group-label">Alındı</div>
+          <div class="archive-chip-row">${day.taken.map(x => `<span class="archive-chip taken">${escapeHtml(x.name)} · ${x.time}</span>`).join("")}</div>
+        ` : ""}
+        ${day.missed.length ? `
+          <div class="archive-group-label">Kaçırıldı</div>
+          <div class="archive-chip-row">${day.missed.map(x => `<span class="archive-chip missed">${escapeHtml(x.name)} · ${x.time}</span>`).join("")}</div>
+        ` : ""}
       `;
       list.appendChild(card);
     });
@@ -525,12 +542,14 @@
           ${(m.times||[]).map(t=>`<span class="med-time-chip">${t}</span>`).join("")}
         </div>
         ${hasStock ? `<div class="med-stock-row"><span class="stock-chip ${stockClass}">📦 ${m.stock}/${m.boxSize} adet kaldı</span></div>` : ""}
+        <button class="setup-alarms-btn" data-setup-alarms>${alarmIcon()} Alarmları Telefona Ekle</button>
         <div class="med-actions">
           <button data-edit>Düzenle</button>
           <button class="del" data-del>Sil</button>
         </div>
       `;
       card.querySelector("[data-edit]").addEventListener("click", ()=> openEditSheet(m.id));
+      card.querySelector("[data-setup-alarms]").addEventListener("click", ()=> startAlarmSetup(m));
       card.querySelector("[data-del]").addEventListener("click", ()=>{
         if(confirm(`"${m.name}" ilacını silmek istediğine emin misin?`)){
           meds = meds.filter(x=>x.id!==m.id);
@@ -539,6 +558,20 @@
         }
       });
       list.appendChild(card);
+    });
+  }
+
+  /* ---------------- ilacın tüm saatlerini sırayla Android alarmına ekler ---------------- */
+  function startAlarmSetup(m){
+    const times = (m.times||[]).slice();
+    if(times.length === 0) return;
+    toast(`"${m.name}" için ${times.length} alarm sırayla eklenecek`, 2200);
+    setTimeout(()=> addNativeAlarmStep(m.name, times, 0), 900);
+  }
+  function addNativeAlarmStep(name, times, i){
+    if(i >= times.length){ toast("Tüm alarmlar eklendi ✓"); return; }
+    addNativeAlarm(name, times[i], ()=>{
+      setTimeout(()=> addNativeAlarmStep(name, times, i+1), 1200);
     });
   }
 
@@ -592,39 +625,27 @@
     if(!name){ toast("İlaç adı gerekli"); return; }
     if(times.length === 0){ toast("En az bir saat ekle"); return; }
     times.sort();
+    const isNew = !editingId;
+    let med;
     if(editingId){
-      const m = meds.find(x=>x.id===editingId);
-      Object.assign(m, { name, dose, notes, times, boxSize, stock });
+      med = meds.find(x=>x.id===editingId);
+      Object.assign(med, { name, dose, notes, times, boxSize, stock });
     } else {
-      meds.push({ id: uuid(), name, dose, notes, times, createdAt: Date.now(), boxSize, stock });
+      med = { id: uuid(), name, dose, notes, times, createdAt: Date.now(), boxSize, stock };
+      meds.push(med);
     }
     persist();
     editOverlay.style.display = "none";
     renderTabs();
     toast("Kaydedildi");
+    if(isNew){
+      setTimeout(()=>{
+        if(confirm(`"${med.name}" için ${med.times.length} alarm şimdi telefonuna eklensin mi?\n(Her saat için Saat uygulaması açılacak, kaydedip geri dönmen yeterli.)`)){
+          startAlarmSetup(med);
+        }
+      }, 350);
+    }
   });
-
-  /* ---------------- notifications (best-effort, app açıkken) ---------------- */
-  $("notifBtn").addEventListener("click", async ()=>{
-    if(!("Notification" in window)){ toast("Bu cihaz bildirimi desteklemiyor"); return; }
-    const perm = await Notification.requestPermission();
-    toast(perm === "granted" ? "Bildirim izni verildi" : "Bildirim izni reddedildi");
-  });
-  function checkDueReminders(){
-    if(!("Notification" in window) || Notification.permission !== "granted") return;
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2,"0");
-    const mm = String(now.getMinutes()).padStart(2,"0");
-    const cur = hh+":"+mm;
-    todaysDoses().forEach(d=>{
-      if(d.time === cur && !isTaken(d.medId, d.time)){
-        try{
-          new Notification("İlaç Zamanı 💊", { body: d.name + (d.dose ? " — "+d.dose : ""), tag: d.medId+d.time });
-        }catch(e){}
-      }
-    });
-  }
-  setInterval(checkDueReminders, 30000);
 
   renderTabs();
 })();
